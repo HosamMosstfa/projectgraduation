@@ -1,22 +1,28 @@
 "use client";
 
-import { MdSearch } from "react-icons/md";
-import styles from "./search.module.css";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { MdClose, MdSearch } from "react-icons/md";
 import { useDebouncedCallback } from "use-debounce";
+import { t } from "@/app/lib/i18n.jsx";
+import styles from "./search.module.css";
 
-const Search = ({ placeholder }) => {
+export default function Search({ lang = "en", placeholder }) {
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathname = usePathname();
+  const query = searchParams.get("q") || "";
+  const [value, setValue] = useState(query);
 
-  const handleSearch = useDebouncedCallback((e) => {
+  useEffect(() => setValue(query), [query]);
+
+  const apply = useDebouncedCallback((next) => {
     const params = new URLSearchParams(searchParams);
-
-    params.set("page", 1);
-
-    if (e.target.value) {
-      e.target.value.length > 2 && params.set("q", e.target.value);
+    params.set("page", "1");
+    params.delete("error");
+    params.delete("toast");
+    if (next.trim()) {
+      params.set("q", next.trim());
     } else {
       params.delete("q");
     }
@@ -25,15 +31,31 @@ const Search = ({ placeholder }) => {
 
   return (
     <div className={styles.container}>
-      <MdSearch />
+      <MdSearch aria-hidden="true" />
       <input
-        type="text"
+        type="search"
         placeholder={placeholder}
         className={styles.input}
-        onChange={handleSearch}
+        value={value}
+        aria-label={placeholder}
+        onChange={(event) => {
+          setValue(event.target.value);
+          apply(event.target.value);
+        }}
       />
+      {value ? (
+        <button
+          type="button"
+          className={styles.clear}
+          aria-label={t(lang, "common.clearSearch")}
+          onClick={() => {
+            setValue("");
+            apply("");
+          }}
+        >
+          <MdClose aria-hidden="true" />
+        </button>
+      ) : null}
     </div>
   );
-};
-
-export default Search;
+}

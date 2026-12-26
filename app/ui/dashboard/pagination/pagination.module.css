@@ -1,14 +1,9 @@
-.container{
-  padding: 10px;
-  display: flex;
-  justify-content: space-between;
-}
+.container{padding:16px 4px 2px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.button{padding:10px 16px;cursor:pointer;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text);font-weight:750}
+.button:hover:not(:disabled){border-color:var(--accent)}
+.button:disabled{cursor:not-allowed;opacity:.45}
+.info{color:var(--text-soft);font-weight:650}
 
-.button{
-  padding: 5px 10px;
-  cursor: pointer;
-}
+.button{min-height:44px}
+@media(max-width:520px){.container{justify-content:center;text-align:center}.info{order:-1;flex-basis:100%}}
 
-.button:disabled{
-  cursor: not-allowed;
-}

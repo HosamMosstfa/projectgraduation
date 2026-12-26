@@ -1,8 +1,2 @@
-.container {
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+.container{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:92px var(--gutter) 44px;background:radial-gradient(820px 430px at 50% -60px,rgba(24,183,196,.28),transparent 65%),radial-gradient(560px 360px at 8% 105%,rgba(45,212,191,.14),transparent 65%),var(--bg)}
+.topBar{position:absolute;top:20px;inset-inline-end:var(--gutter)}

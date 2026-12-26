@@ -1,0 +1,5 @@
+.submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:850;border:0;border-radius:11px;cursor:pointer;transition:transform .18s ease,opacity .18s ease,filter .18s ease}
+.submit:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+.submit:disabled{opacity:.65;cursor:wait}
+.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}

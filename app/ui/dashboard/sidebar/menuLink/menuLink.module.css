@@ -1,14 +1,4 @@
-.container {
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 5px 0px;
-  border-radius: 10px;
-  font-size: 17px;
-}
-
-.container:hover,
-.active {
-  background-color: #2e374a;
-}
+.container{padding:13px 15px;display:flex;align-items:center;gap:12px;border-radius:11px;font-weight:700;color:var(--text-soft);border:1px solid transparent}
+.container svg{font-size:1.25rem;flex:none}
+.container:hover{background:rgba(24,183,196,.08);color:var(--text)}
+.active{background:linear-gradient(135deg,rgba(24,183,196,.2),rgba(45,212,191,.12));border-color:rgba(24,183,196,.45);color:var(--text)}

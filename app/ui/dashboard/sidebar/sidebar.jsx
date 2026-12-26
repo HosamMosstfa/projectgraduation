@@ -1,117 +1,69 @@
 import Image from "next/image";
-import MenuLink from "./menuLink/menuLink";
-import styles from "./sidebar.module.css";
+import Link from "next/link";
 import {
+  MdCalendarMonth,
   MdDashboard,
+  MdHome,
+  MdSettings,
   MdSupervisedUserCircle,
-  MdShoppingBag,
-  // MdWork,
-  // MdAnalytics,
-  // MdPeople,
-  // MdOutlineSettings,
-  // MdHelpCenter,
-  MdLogout,
+  MdVideocam,
 } from "react-icons/md";
-import { auth, signOut } from "@/app/auth";
+import { auth } from "@/app/auth.jsx";
+import { t } from "@/app/lib/i18n.jsx";
+import { getPrefs } from "@/app/lib/prefs.jsx";
+import Logo from "@/app/ui/logo.jsx";
+import LogoutButton from "@/app/ui/logoutButton.jsx";
+import MenuLink from "./menuLink/menuLink.jsx";
+import styles from "./sidebar.module.css";
 
-const menuItems = [
-  {
-    title: "Pages",
-    list: [
-      {
-        title: "Dashboard",
-        path: "/dashboard",
-        icon: <MdDashboard />,
-      },
-      {
-        title: "Users",
-        path: "/dashboard/users",
-        icon: <MdSupervisedUserCircle />,
-      },
-      {
-        title: "Reservations",
-        path: "/dashboard/products",
-        icon: <MdShoppingBag />,
-      },
-    ],
-  },
-  // {
-  //   title: "Analytics",
-  //   list: [
-  //     {
-  //       title: "Revenue",
-  //       path: "/dashboard/revenue",
-  //       icon: <MdWork />,
-  //     },
-  //     {
-  //       title: "Reports",
-  //       path: "/dashboard/reports",
-  //       icon: <MdAnalytics />,
-  //     },
-  //     {
-  //       title: "Teams",
-  //       path: "/dashboard/teams",
-  //       icon: <MdPeople />,
-  //     },
-  //   ],
-  // },
-  // {
-  //   title: "User",
-  //   list: [
-  //     {
-  //       title: "Settings",
-  //       path: "/dashboard/settings",
-  //       icon: <MdOutlineSettings />,
-  //     },
-  //     {
-  //       title: "Help",
-  //       path: "/dashboard/help",
-  //       icon: <MdHelpCenter />,
-  //     },
-  //   ],
-  // },
-];
+export default async function Sidebar() {
+  const prefs = getPrefs();
+  const lang = prefs.lang;
+  const session = await auth().catch(() => null);
+  const user = session?.user || {};
 
-const Sidebar = async () => {
-  const { user } = await auth();
+  const menuItems = [
+    { title: t(lang, "common.dashboard"), path: "/dashboard", icon: <MdDashboard /> },
+    { title: t(lang, "common.users"), path: "/dashboard/users", icon: <MdSupervisedUserCircle /> },
+    { title: t(lang, "common.liveCamera"), path: "/dashboard/camera", icon: <MdVideocam /> },
+    { title: t(lang, "common.reservations"), path: "/dashboard/products", icon: <MdCalendarMonth /> },
+    { title: t(lang, "common.settings"), path: "/dashboard/settings", icon: <MdSettings /> },
+  ];
+
   return (
     <div className={styles.container}>
+      <Link href="/" aria-label="SMARTPOOL home" className={styles.logo}>
+        <Logo size={38} />
+      </Link>
       <div className={styles.user}>
         <Image
           className={styles.userImage}
           src={user.img || "/noavatar.png"}
           alt=""
-          width="50"
-          height="50"
+          width={50}
+          height={50}
         />
         <div className={styles.userDetail}>
-          <span className={styles.username}>{user.username}</span>
-          <span className={styles.userTitle}>Administrator</span>
+          <span className={`${styles.username} ltr`}>{user.username || "Admin"}</span>
+          <span className={styles.userTitle}>
+            {user.isAdmin ? t(lang, "common.administrator") : t(lang, "common.client")}
+          </span>
         </div>
       </div>
+
+      <p className={styles.cat}>{t(lang, "nav.pages")}</p>
       <ul className={styles.list}>
-        {menuItems.map((cat) => (
-          <li key={cat.title}>
-            <span className={styles.cat}>{cat.title}</span>
-            {cat.list.map((item) => (
-              <MenuLink item={item} key={item.title} />
-            ))}
-          </li>
+        {menuItems.map((item) => (
+          <MenuLink item={item} key={item.path} />
         ))}
       </ul>
-      <form
-        action={async () => {
-          "use server";
-          await signOut();
-        }}
-      >
-        <button className={styles.logout}>
-          <MdLogout />
-          Logout
-        </button>
-      </form>
+
+      <div className={styles.bottom}>
+        <Link className={styles.homeLink} href="/">
+          <MdHome aria-hidden="true" /> {t(lang, "common.landingPage")}
+        </Link>
+        <LogoutButton lang={lang} className={styles.logout} withIcon />
+      </div>
     </div>
   );
-};
-
-export default Sidebar;
+}

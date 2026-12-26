@@ -1,31 +1,35 @@
-.form {
-  background-color: var(--bgSoft);
-  padding: 50px;
-  border-radius: 10px;
-  width: 500px;
-  height: 500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-}
-
-.form input {
-  width: 100%;
-  padding: 30px;
-  border: 2px solid #2e374a;
-  border-radius: 5px;
-  background-color: var(--bg);
-  color: var(--text);
-}
-
-.form button {
-  width: 100%;
-  padding: 30px;
-  background-color: teal;
-  color: var(--text);
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
-}
+.form{background:linear-gradient(180deg,var(--bg-soft),var(--bg-card));border:1px solid var(--border);padding:clamp(26px,4vw,40px);border-radius:20px;width:min(500px,100%);display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.logo{align-self:flex-start}
+.form h1{font-size:1.9rem;letter-spacing:-.02em}
+.form p{color:var(--text-soft);line-height:1.65}
+.form label{display:grid;gap:7px;font-weight:650}
+.form input{width:100%;padding:14px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text)}
+.form input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(24,183,196,.22)}
+.passwordWrap{position:relative;display:block}
+.passwordWrap input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--text-soft);font-size:1.3rem;cursor:pointer}
+.eye:hover{color:var(--text);background:rgba(24,183,196,.1)}
+.hint{color:var(--text-soft);font-weight:500;line-height:1.5}
+.optional{color:var(--text-soft);font-weight:500}
+.submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:850;border:none;cursor:pointer;border-radius:11px;transition:transform .2s ease,opacity .2s ease}
+.submit:hover:not(:disabled){transform:translateY(-1px)}
+.submit:disabled{opacity:.6;cursor:wait}
+.error{color:#fda4af!important;border:1px solid rgba(251,113,133,.45);background:rgba(251,113,133,.09);border-radius:11px;padding:13px 15px}
+.ok{color:#6ee7b7!important;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.09);border-radius:11px;padding:13px 15px}
+.switch{text-align:center}
+.form a{color:var(--accent);font-weight:750}
+@media(max-width:520px){.form{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.submit{transition:none}}
+.passwordWrap input{padding-right:52px}
+.eye{right:6px}
+.remember{display:flex!important;grid-auto-flow:column;justify-content:flex-start;align-items:center;gap:9px!important;font-weight:600!important;color:var(--text-soft);cursor:pointer}
+.remember input{width:18px;height:18px;accent-color:var(--accent)}
+.strength{display:grid;gap:5px}
+.strengthBar{display:block;height:7px;border-radius:99px;background:var(--bg-raised);overflow:hidden}
+.strengthFill{display:block;height:100%;border-radius:99px;transition:width .25s ease}
+.strength0,.strength1{background:var(--danger)}
+.strength2{background:var(--warn)}
+.strength3{background:var(--accent)}
+.strength4{background:var(--ok)}
+.strength small{color:var(--text-soft);font-weight:600}
+.topBar{position:absolute;top:20px;inset-inline-end:20px}

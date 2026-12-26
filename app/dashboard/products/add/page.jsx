@@ -1,53 +1,115 @@
-import { addProduct } from "@/app/lib/actions";
+import Link from "next/link";
+import { addProduct } from "@/app/lib/actions.jsx";
+import { t } from "@/app/lib/i18n.jsx";
+import { getPrefs } from "@/app/lib/prefs.jsx";
+import SubmitButton from "@/app/ui/submitButton.jsx";
+import {
+  ageGroups,
+  planDays,
+  planOptionLabel,
+  planPrices,
+  planTimes,
+} from "@/app/ui/dashboard/planOptions.jsx";
 import styles from "@/app/ui/dashboard/products/addProduct/addProduct.module.css";
 
-const AddProductPage = () => {
+export const metadata = { title: "Add reservation plan" };
+
+export default function AddReservationPage({ searchParams }) {
+  const lang = getPrefs().lang;
   return (
     <div className={styles.container}>
+      <div className={styles.head}>
+        <div>
+          <h2>{t(lang, "plans.addTitle")}</h2>
+          <p>{t(lang, "plans.addLead")}</p>
+        </div>
+        <Link className={styles.back} href="/dashboard/products">
+          {t(lang, "plans.backToPlans")}
+        </Link>
+      </div>
+      {searchParams?.error ? (
+        <p className={styles.error} role="alert">
+          {searchParams.error}
+        </p>
+      ) : null}
       <form action={addProduct} className={styles.form}>
-        <input type="text" placeholder="title" name="title" required />
-
-        <select name="cat" id="cat" required>
-          <option value="general">Choose the age</option>
-          <option value="Early Childhood">(0-5 years)</option>
-          <option value="Middle Childhood">(6-11 years)</option>
-          <option value="Adolescence">(12-18 years)</option>
-          <option value="Youth and Adults">(18+ years)</option>
-        </select>
-        <select name="price" id="price" required>
-          <option value="general">Choose the price</option>
-          <option value="50">$50</option>
-          <option value="70">$70</option>
-          <option value="100">$100</option>
-          <option value="120">$120</option>
-        </select>
-
-        <select name="day" id="day" required>
-          <option value="general">Choose the days</option>
-          <option value="sat-tues">(sat-tues)for Early Childhood</option>
-          <option value="sun-wed">(sun-wed)for Middle Childhood</option>
-          <option value="mon-thur">(mon-thur)for Adolescence</option>
-          <option value="mon-thur">(mon-thur)for Youth and Adults</option>
-        </select>
-
-        <select name="time" id="time" required>
-          <option value="general">Choose the time</option>
-          <option value="1pm-to-3pm">(1pm-to-3pm)for Early Childhood</option>
-          <option value="4pm-to-6pm">(4pm-to-6pm)for Middle Childhood</option>
-          <option value="7pm-to-9pm">(7pm-to-9pm)for Adolescence & Youth and Adults</option>
-        </select>
-        <input type="number" placeholder="phone Number" name="phone" />
-        <textarea
-          required
-          name="desc"
-          id="desc"
-          rows="16"
-          placeholder="Description"
-        ></textarea>
-        <button type="submit">Submit</button>
+        <label>
+          {t(lang, "plans.title")}
+          <input
+            type="text"
+            name="title"
+            required
+            maxLength={120}
+            placeholder={t(lang, "plans.titlePlaceholder")}
+          />
+        </label>
+        <label>
+          {t(lang, "plans.ageGroup")}
+          <select name="cat" required defaultValue="">
+            <option value="" disabled>
+              {t(lang, "plans.chooseAge")}
+            </option>
+            {ageGroups.map((group) => (
+              <option key={group.value} value={group.value}>
+                {planOptionLabel(lang, "ageGroups", group.value)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t(lang, "plans.price")}
+          <select name="price" required defaultValue="">
+            <option value="" disabled>
+              {t(lang, "plans.choosePrice")}
+            </option>
+            {planPrices.map((price) => (
+              <option key={price} value={price}>
+                ${price}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t(lang, "plans.days")}
+          <select name="day" required defaultValue="">
+            <option value="" disabled>
+              {t(lang, "plans.chooseDays")}
+            </option>
+            {planDays.map((day) => (
+              <option key={day.value} value={day.value}>
+                {planOptionLabel(lang, "days", day.value)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t(lang, "plans.time")}
+          <select name="time" required defaultValue="">
+            <option value="" disabled>
+              {t(lang, "plans.chooseTime")}
+            </option>
+            {planTimes.map((time) => (
+              <option key={time.value} value={time.value}>
+                {planOptionLabel(lang, "times", time.value)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t(lang, "plans.contactPhone")}
+          <input type="tel" name="phone" dir="ltr" placeholder={t(lang, "common.optional")} />
+        </label>
+        <label className={styles.wide}>
+          {t(lang, "plans.description")}
+          <textarea
+            name="desc"
+            rows="4"
+            required
+            placeholder={t(lang, "plans.descPlaceholder")}
+          />
+        </label>
+        <SubmitButton lang={lang} label={t(lang, "plans.createPlan")} />
       </form>
     </div>
   );
-};
-
-export default AddProductPage;
+}

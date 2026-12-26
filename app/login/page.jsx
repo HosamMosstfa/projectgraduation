@@ -1,12 +1,18 @@
-import styles from "@/app/ui/login/login.module.css";
-import LoginForm from "../ui/login/loginForm/loginForm";
+import { getPrefs } from "../lib/prefs.jsx";
+import LoginForm from "../ui/login/loginForm/loginForm.jsx";
+import { PreferencesBar } from "../ui/preferences.jsx";
+import styles from "../ui/login/login.module.css";
 
-const LoginPage = () => {
+export const metadata = { title: "Login" };
+
+export default function LoginPage() {
+  const prefs = getPrefs();
   return (
-    <div className={styles.container}>
-      <LoginForm/>
-    </div>
+    <main className={styles.container}>
+      <div className={styles.topBar}>
+        <PreferencesBar initial={prefs} lang={prefs.lang} />
+      </div>
+      <LoginForm lang={prefs.lang} />
+    </main>
   );
-};
-
-export default LoginPage;
+}

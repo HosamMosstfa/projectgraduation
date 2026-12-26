@@ -1,0 +1,8 @@
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.field{display:grid;gap:6px;font-weight:700;color:var(--text-soft);font-size:.9rem}
+.field select{padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);font-weight:650;min-height:48px}
+.field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--focus)}
+
+.bar>*{flex:1 1 190px}.field select{width:100%}
+@media(max-width:560px){.bar>*{flex-basis:100%}}
+

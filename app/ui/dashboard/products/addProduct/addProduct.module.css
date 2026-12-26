@@ -1,41 +1,15 @@
-.container {
-  background-color: var(--bgSoft);
-  padding: 20px;
-  border-radius: 10px;
-  margin-top: 20px;
-}
-
-.form {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.form input,
-.form textarea,
-.form select {
-  padding: 30px;
-  background-color: var(--bg);
-  color: var(--text);
-  border: 2px solid #2e374a;
-  border-radius: 5px;
-  margin-bottom: 30px;
-}
-
-.form input, .form select {
-  width: 45%;
-}
-
-.form textarea{
-  width: 100%;
-}
-
-.form button{
-  width: 100%;
-  padding: 30px;
-  background-color: teal;
-  color: var(--text);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
+.container{background:var(--bg-soft);border:1px solid var(--border);padding:var(--pad);border-radius:16px;margin-top:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:1.45rem;margin-bottom:7px}
+.head p{color:var(--text-soft);line-height:1.65;max-width:52ch}
+.back{border:1px solid var(--border);border-radius:10px;padding:10px 15px;font-weight:750;white-space:nowrap}
+.back:hover{border-color:var(--accent)}
+.error{color:var(--danger);border:1px solid rgba(251,113,133,.45);background:rgba(251,113,133,.09);border-radius:11px;padding:13px 15px;margin-bottom:18px;line-height:1.6}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.form label{display:grid;gap:8px;font-weight:650;align-content:start}
+.form input,.form textarea,.form select{width:100%;padding:14px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:11px}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(24,183,196,.22)}
+.wide{grid-column:1/-1}
+.form>button{grid-column:1/-1;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:850;border:none;border-radius:11px;cursor:pointer}
+.form>button:hover{filter:brightness(1.06)}
+@media(max-width:720px){.form{grid-template-columns:1fr}.container{padding:20px}}

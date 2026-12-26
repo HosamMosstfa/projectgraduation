@@ -1,34 +1,67 @@
-:root {
-  --bg: #151c2c;
-  --bgSoft: #182237;
-  --text: white;
-  --textSoft: #b7bac1;
+/* SMARTPOOL design system — one token set for the whole project.
+   Theme (light/dark), accent and density are data attributes on
+   <html>, set before first paint, so every page follows the same
+   customization without a flash. */
+:root{
+  --bg:#06121c;--bg-soft:#0b1e2e;--bg-card:#0e2639;--bg-raised:#12314a;
+  --text:#eef7fb;--text-soft:#a9c4d5;--text-faint:#7d9db2;
+  --border:#1d405c;--border-soft:#16334a;
+  --accent:#18b7c4;--accent-2:#2dd4bf;--on-accent:#04222b;
+  --danger:#fb7185;--danger-strong:#be123c;--ok:#34d399;--warn:#fbbf24;
+  --shadow:0 24px 60px rgba(0,0,0,.38);
+  --radius:16px;--radius-sm:11px;
+  --pad:22px;--pad-sm:14px;--row-pad:14px;
+  --focus:rgba(24,183,196,.55);
+  --gutter:clamp(18px,3.2vw,52px);
+  --shell:1480px;--shell-wide:1620px;--shell-narrow:1320px;
+  /* aliases kept for older modules */
+  --bgSoft:var(--bg-soft);--bgCard:var(--bg-card);--textSoft:var(--text-soft);--accent2:var(--accent-2);
+  color-scheme:dark;
 }
+[data-theme="light"]{
+  --bg:#f2f8fa;--bg-soft:#ffffff;--bg-card:#ffffff;--bg-raised:#eaf4f7;
+  --text:#0a2a3c;--text-soft:#47687c;--text-faint:#6d8a9c;
+  --border:#cfe1e9;--border-soft:#e0edf2;
+  --accent:#0284a8;--accent-2:#0d9488;--on-accent:#ffffff;
+  --danger:#e11d48;--danger-strong:#be123c;--ok:#059669;--warn:#d97706;
+  --shadow:0 24px 55px rgba(8,60,86,.14);
+  --focus:rgba(2,132,168,.45);
+  color-scheme:light;
+}
+[data-accent="violet"]{--accent:#8b7cf6;--accent-2:#38bdf8;--focus:rgba(139,124,246,.55)}
+[data-theme="light"][data-accent="violet"]{--accent:#6d5bd0;--accent-2:#0284c7;--on-accent:#fff}
+[data-accent="sunset"]{--accent:#f59e0b;--accent-2:#fb7185;--on-accent:#2b1602;--focus:rgba(245,158,11,.55)}
+[data-theme="light"][data-accent="sunset"]{--accent:#d97706;--accent-2:#e11d48;--on-accent:#fff}
+[data-density="compact"]{--pad:15px;--pad-sm:10px;--row-pad:9px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);min-height:100dvh;overflow-x:clip;color:var(--text);font-family:var(--font-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .25s ease,color .25s ease}
+[dir="rtl"] body{font-family:var(--font-arabic),var(--font-sans),system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+img,video,svg{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:1rem}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sp-reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.sp-reveal.sp-in{opacity:1;transform:none}
+.sp-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:200;background:var(--accent);color:var(--on-accent);font-weight:800;padding:11px 18px;border-radius:10px;transition:top .2s ease}
+.sp-skip:focus{top:14px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sp-reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+[data-motion="reduce"]{scroll-behavior:auto}
+[data-motion="reduce"] .sp-reveal{opacity:1;transform:none;transition:none}
+[data-motion="reduce"] *,[data-motion="reduce"] *::before,[data-motion="reduce"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Fluid type on very small and very large screens */
+@media(max-width:420px){body{font-size:.97rem}}
+@media(min-width:2200px){body{font-size:1.06rem}}
 
-body {
-  background-color: var(--bg);
-  color: var(--text);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-.dev1 {
-  height: 110vh;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  font-size: xx-large;
-  flex-direction: column;
-  color: #ffffff;
-  padding: 12rem;
-  flex-wrap: wrap;
-  justify-content: space-around;
-}

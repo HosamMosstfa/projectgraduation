@@ -1,0 +1,13 @@
+.overlay{position:fixed;inset:0;z-index:310;background:rgba(3,14,22,.58);backdrop-filter:blur(4px);display:grid;justify-items:center;align-items:start;padding:12vh 18px 18px}
+.palette{width:min(560px,100%);background:var(--bg-soft);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.searchRow{display:flex;align-items:center;gap:11px;padding:16px 18px;border-bottom:1px solid var(--border)}
+.searchRow svg{font-size:1.4rem;color:var(--text-soft);flex:none}
+.searchRow input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:1.05rem;outline:none}
+.searchRow kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--text-soft);font-size:.75rem}
+.list{list-style:none;max-height:46vh;overflow:auto;padding:8px}
+.list button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;border:0;border-radius:11px;background:transparent;color:var(--text);font-weight:700;cursor:pointer;text-align:start}
+.list button small{color:var(--text-faint);font-weight:600}
+.list button.active{background:var(--bg-raised)}
+.empty{padding:20px;text-align:center;color:var(--text-soft)}
+.hint{padding:11px 18px;border-top:1px solid var(--border);color:var(--text-faint);font-size:.85rem}

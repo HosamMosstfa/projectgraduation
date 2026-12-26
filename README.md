@@ -21,13 +21,18 @@ This repository contains the **dashboard** (Next.js). The detection service live
  
 ## Features
  
-- **Live camera page** with the YOLOv8 detection stream, bounding boxes, class labels and a detected-box counter
+- **Bilingual UI (English / Arabic)** with real RTL/LTR, plus **light / dark / system themes**, accent colors, density, reduced-motion and page-size customization — saved per device and, when signed in, per account
+- **Public landing page** first, then register/login; administrators land on the dashboard, clients on their account page
+- **Live camera page** with the YOLOv8 detection stream, `/health` status (device, FPS, detections), drowning alerts (toast + sound), snapshot download, reconnect and fullscreen
 - **Three detection classes:** `drowning`, `swimming`, `person out of water`
-- **Login** with credentials and role-based access (Administrator and Client roles)
-- **User management:** search, add, view and delete users, with role and active/passive status, plus pagination
-- **Dashboard overview** with summary cards and a sidebar layout
-- **Route protection** with Next.js middleware
-- **MongoDB** for application data
+- **Toast notifications and confirmation popups** for every create, update, delete, login and logout
+- **User management:** search, role/status filters, sorting, add/edit/delete with last-admin protection, pagination and CSV export
+- **Reservation plans:** age-group filter, sorting, add/edit/delete, CSV export, and a filterable plan list on the client account page
+- **Client subscriptions:** clients subscribe to a plan from their account page (one month per subscription), see status, session days/time, start/end dates and days left, and can renew, change plan, or cancel with confirmation and toasts; past subscriptions stay as history, and administrators see active/latest subscriptions on the dashboard
+- **Dashboard overview** with real counts, a 7-day activity chart, latest users/plans and detection-service status
+- **Settings page**, Ctrl+K quick navigation and keyboard shortcuts (`g` then `s`/`c`/`h`)
+- **Route protection** with Next.js middleware plus server-side checks on every mutation and export
+- **MongoDB** for application data; password hashes never leave the data layer
 ## Screenshots
  
 <table>
